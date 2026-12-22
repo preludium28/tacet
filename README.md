@@ -1,5 +1,9 @@
 # tacet
 
+[![Maven Central](https://img.shields.io/maven-central/v/io.github.preludium28/tacet)](https://central.sonatype.com/artifact/io.github.preludium28/tacet)
+[![Java 17+](https://img.shields.io/badge/Java-17%2B-blue)](#installation)
+[![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
+
 Tacet masks PESEL numbers (Polish national IDs) in Logback logs and any other text. A tiny Java 17 library that adds no dependencies to your project.
 
 ```
@@ -93,6 +97,24 @@ jdeps -verbose:package target/classes
 ```
 
 You should see only basic JDK packages and Logback. Packages marked `not found` belong to Logback.
+
+## Verify the download
+
+Every file on Maven Central is signed, and the SHA-256 checksums are listed in the [release notes](https://github.com/preludium28/tacet/releases).
+
+```
+curl -O https://repo1.maven.org/maven2/io/github/preludium28/tacet/0.1.0/tacet-0.1.0.jar
+curl -O https://repo1.maven.org/maven2/io/github/preludium28/tacet/0.1.0/tacet-0.1.0.jar.asc
+
+# Checksum: compare with the release notes (on Linux use sha256sum)
+shasum -a 256 tacet-0.1.0.jar
+
+# Signature
+gpg --keyserver hkps://keyserver.ubuntu.com --recv-keys CEF066D036A6174B2A93A2F86429C4607DA8A336
+gpg --verify tacet-0.1.0.jar.asc tacet-0.1.0.jar
+```
+
+GPG should report a good signature from key `CEF0 66D0 36A6 174B 2A93  A2F8 6429 C460 7DA8 A336`. A warning that the key is not certified is expected: it only means you have not marked the key as trusted yourself.
 
 ## Tests
 
